@@ -1,0 +1,18 @@
+export const Fonts = {
+  black: "HelveticaNeue-Black",
+  blackItalic: "HelveticaNeue-BlackItalic",
+  bold: "HelveticaNeue-Bold",
+  boldItalic: "HelveticaNeue-BoldItalic",
+  heavy: "HelveticaNeue-Heavy",
+  heavyItalic: "HelveticaNeue-HeavyItalic",
+  italic: "HelveticaNeue-Italic",
+  light: "HelveticaNeue-Light",
+  lightItalic: "HelveticaNeue-LightItalic",
+  medium: "HelveticaNeue-Medium",
+  mediumItalic: "HelveticaNeue-MediumItalic",
+  roman: "HelveticaNeue-Roman",
+  thin: "HelveticaNeue-Thin",
+  thinItalic: "HelveticaNeue-ThinItalic",
+  ultraLight: "HelveticaNeue-UltraLight",
+  ultraLightItalic: "HelveticaNeue-UltraLightItalic",
+};
