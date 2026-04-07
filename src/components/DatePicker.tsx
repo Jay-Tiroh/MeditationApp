@@ -1,7 +1,7 @@
+import ThemedText from "@/components/general/ThemedText";
+import { Colors } from "@/constants/colors";
 import React from "react";
 import { Pressable, StyleSheet, View } from "react-native";
-import { Colors } from "../constants/colors";
-import ThemedText from "./ThemedText";
 
 const Days = [
   {
@@ -56,8 +56,6 @@ const DatePicker = () => {
               ? Colors.textPrimary
               : Colors.textSecondary,
             borderWidth: 1,
-            // paddingHorizontal: 12,
-            // paddingVertical: 8,
             width: 40.75,
             height: 40.75,
             justifyContent: "center",

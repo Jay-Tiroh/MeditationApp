@@ -1,7 +1,11 @@
 import Check from "@/assets/images/check.svg";
 import EyeClosed from "@/assets/images/eye-closed.svg";
-import { Colors } from "@/src/constants/colors";
-import { Utility } from "@/src/constants/utility";
+import Button from "@/components/general/Button";
+import ThemedText from "@/components/general/ThemedText";
+import ThemedTextInput from "@/components/general/ThemedTextInput";
+import { Colors } from "@/constants/colors";
+import { Utility } from "@/constants/utility";
+import { useUser } from "@/context/UserContext";
 import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Checkbox from "expo-checkbox";
@@ -10,9 +14,6 @@ import React from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { StyleSheet, Text, View } from "react-native";
 import { z } from "zod";
-import Button from "../Button";
-import ThemedText from "../ThemedText";
-import ThemedTextInput from "../ThemedTextInput";
 
 const signUpSchema = z.object({
   username: z
@@ -38,6 +39,7 @@ type FormValues = z.infer<typeof signUpSchema>;
 const SignUpForm = () => {
   const [checked, setChecked] = React.useState(false);
   const [passwordVisible, setPasswordVisible] = React.useState(false);
+  const { setUser } = useUser();
 
   const {
     control,
@@ -55,7 +57,8 @@ const SignUpForm = () => {
 
   const togglePasswordVisibility = () => setPasswordVisible((v) => !v);
 
-  const onSubmit: SubmitHandler<FormValues> = () => {
+  const onSubmit: SubmitHandler<FormValues> = async (data) => {
+    await setUser({ username: data.username, email: data.email });
     router.replace("/(welcome)/welcome");
   };
 
@@ -100,7 +103,7 @@ const SignUpForm = () => {
             control={control}
             name="password"
             placeholder="Password"
-            secureTextEntry={!passwordVisible}
+            // secureTextEntry={!passwordVisible}
             customStyles={{ width: "90%" }}
           />
           {passwordVisible ? (

@@ -1,16 +1,25 @@
-import Button from "@/src/components/Button";
-import DatePicker from "@/src/components/DatePicker";
-import SafeAvoidingView from "@/src/components/SafeAvoidingView";
-import Spacer from "@/src/components/Spacer";
-import ThemedText from "@/src/components/ThemedText";
-import TimePicker from "@/src/components/TimePicker";
-import { Colors } from "@/src/constants/colors";
-import { Fonts } from "@/src/constants/fonts";
+import DatePicker from "@/components/DatePicker";
+import Button from "@/components/general/Button";
+import SafeAvoidingView from "@/components/general/SafeAvoidingView";
+import Spacer from "@/components/general/Spacer";
+import ThemedText from "@/components/general/ThemedText";
+import TimePicker from "@/components/TimePicker";
+import { Colors } from "@/constants/colors";
+import { Fonts } from "@/constants/fonts";
 import { Link } from "expo-router";
-import React from "react";
+import React, { useState } from "react";
 import { StyleSheet, View } from "react-native";
 
+const hours = Array.from({ length: 12 }, (_, i) => String(i + 1));
+const minutes = Array.from({ length: 60 }, (_, i) =>
+  String(i).padStart(2, "0"),
+);
+const periods = ["AM", "PM"];
+
 const reminders = () => {
+  const [hour, setHour] = useState("8");
+  const [minute, setMinute] = useState("30");
+  const [period, setPeriod] = useState("PM");
   return (
     <SafeAvoidingView edges={["top"]} safeAreaStyle={styles.container}>
       <View
@@ -42,7 +51,20 @@ const reminders = () => {
         </ThemedText>
       </View>
       <Spacer size={30} />
-      <TimePicker />
+      <View style={styles.timePicker}>
+        <TimePicker items={hours} selectedValue={hour} onChange={setHour} />
+        <TimePicker
+          items={minutes}
+          selectedValue={minute}
+          onChange={setMinute}
+        />
+        <TimePicker
+          items={periods}
+          selectedValue={period}
+          onChange={setPeriod}
+          infinite={false}
+        />
+      </View>
       <Spacer size={30} />
       <View
         style={{
@@ -77,12 +99,12 @@ const reminders = () => {
       <Spacer size={57} />
       <View style={styles.ctaContainer}>
         {/* 5. Wrap your action in handleSubmit */}
-        <Button type="faded">
+        <Button type="faded" action={"/(tabs)/home"}>
           <ThemedText weight="medium" type="tiny" color="btnTextLight">
             SAVE
           </ThemedText>
         </Button>
-        <Link href="/(welcome)/welcome">
+        <Link href="/(tabs)/home">
           <ThemedText color="primary" type="tiny" weight="medium">
             NO THANKS
           </ThemedText>
@@ -106,5 +128,12 @@ const styles = StyleSheet.create({
     width: "100%",
     alignItems: "center",
     gap: 20,
+  },
+  timePicker: {
+    flexDirection: "row",
+    borderRadius: 20,
+    overflow: "hidden",
+    backgroundColor: "#F5F5F9",
+    justifyContent: "center",
   },
 });

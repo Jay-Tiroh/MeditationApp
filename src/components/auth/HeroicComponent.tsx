@@ -1,12 +1,12 @@
 import Bg from "@/assets/images/auth-bg.svg";
 import Google from "@/assets/images/google.svg";
-import { Colors } from "@/src/constants/colors";
+import Button from "@/components/general/Button";
+import Spacer from "@/components/general/Spacer";
+import ThemedText from "@/components/general/ThemedText";
+import { Colors } from "@/constants/colors";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import React from "react";
 import { StyleSheet, View } from "react-native";
-import Button from "../Button";
-import Spacer from "../Spacer";
-import ThemedText from "../ThemedText";
 const HeroicComponent = ({ isSignIn }: { isSignIn: boolean }) => {
   return (
     <View style={styles.container}>

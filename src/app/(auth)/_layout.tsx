@@ -1,4 +1,4 @@
-import CustomHeader from "@/src/components/CustomHeader";
+import CustomHeader from "@/components/navigation/CustomHeader";
 import { Stack } from "expo-router";
 
 export default function AuthLayout() {

@@ -1,7 +1,7 @@
-import SafeAvoidingView from "@/src/components/SafeAvoidingView";
-import ThemedText from "@/src/components/ThemedText";
-import { Colors } from "@/src/constants/colors";
-import { Fonts } from "@/src/constants/fonts";
+import SafeAvoidingView from "@/components/general/SafeAvoidingView";
+import ThemedText from "@/components/general/ThemedText";
+import { Colors } from "@/constants/colors";
+import { Fonts } from "@/constants/fonts";
 import React from "react";
 import { ImageBackground, ScrollView, StyleSheet, View } from "react-native";
 
@@ -12,8 +12,8 @@ import ImprovePerformanceIll from "@/assets/images/performance.svg";
 import ProductivityIll from "@/assets/images/productivity.svg";
 import ReduceStressIll from "@/assets/images/reduce-stress.svg";
 import BetterSleepIll from "@/assets/images/sleep.svg";
-import Card from "@/src/components/Card";
-import Spacer from "@/src/components/Spacer";
+import Card from "@/components/Card";
+import Spacer from "@/components/general/Spacer";
 
 type IllustrationProps = {
   width?: number;

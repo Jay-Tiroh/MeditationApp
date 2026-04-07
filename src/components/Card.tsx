@@ -1,7 +1,7 @@
 import { Link } from "expo-router";
 import React from "react";
 import { StyleSheet, View } from "react-native";
-import ThemedText from "./ThemedText";
+import ThemedText from "./general/ThemedText";
 
 type IllustrationProps = {
   width?: number;
@@ -17,18 +17,9 @@ type CardProps = {
   color?: string;
   height?: number;
   width?: number;
-  textWidth?: number;
 };
 
-const Card = ({
-  Ill,
-  text,
-  bgColor,
-  color,
-  height,
-  width,
-  textWidth,
-}: CardProps) => {
+const Card = ({ Ill, text, bgColor, color, height, width }: CardProps) => {
   return (
     <Link href="/(welcome)/reminders">
       <View

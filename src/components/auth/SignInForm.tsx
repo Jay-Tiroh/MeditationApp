@@ -1,7 +1,11 @@
 import Check from "@/assets/images/check.svg";
 import EyeClosed from "@/assets/images/eye-closed.svg";
-import { Colors } from "@/src/constants/colors";
-import { Utility } from "@/src/constants/utility";
+import Button from "@/components/general/Button";
+import ThemedText from "@/components/general/ThemedText";
+import ThemedTextInput from "@/components/general/ThemedTextInput";
+import { Colors } from "@/constants/colors";
+import { Utility } from "@/constants/utility";
+import { useUser } from "@/context/UserContext";
 import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, router } from "expo-router";
@@ -9,9 +13,6 @@ import React from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { StyleSheet, View } from "react-native";
 import { z } from "zod";
-import Button from "../Button";
-import ThemedText from "../ThemedText";
-import ThemedTextInput from "../ThemedTextInput";
 
 // 1. Define your schema
 const signInSchema = z.object({
@@ -31,7 +32,7 @@ type FormValues = z.infer<typeof signInSchema>;
 
 const SignInForm = () => {
   const [passwordVisible, setPasswordVisible] = React.useState(false);
-
+  const { setUser } = useUser();
   // Pass zodResolver into useForm
   const {
     control,
@@ -49,7 +50,8 @@ const SignInForm = () => {
   const togglePasswordVisibility = () => setPasswordVisible((v) => !v);
 
   // Called only if validation passes
-  const onSubmit: SubmitHandler<FormValues> = () => {
+  const onSubmit: SubmitHandler<FormValues> = async (data) => {
+    await setUser({ username: "user", email: data.email });
     router.replace("/(welcome)/welcome");
   };
 
@@ -80,7 +82,7 @@ const SignInForm = () => {
             control={control}
             name="password"
             placeholder="Password"
-            secureTextEntry={!passwordVisible}
+            // secureTextEntry={!passwordVisible}
             customStyles={{ width: "90%" }}
           />
           {passwordVisible ? (

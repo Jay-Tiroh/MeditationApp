@@ -1,20 +1,23 @@
-import HeroicComponent from "@/src/components/auth/HeroicComponent";
-import SignUpForm from "@/src/components/auth/SignUpForm";
-import SafeAvoidingView from "@/src/components/SafeAvoidingView";
-import Spacer from "@/src/components/Spacer";
-import { Colors } from "@/src/constants/colors";
+import HeroicComponent from "@/components/auth/HeroicComponent";
+import SignUpForm from "@/components/auth/SignUpForm";
+import SafeAvoidingView from "@/components/general/SafeAvoidingView";
+import Spacer from "@/components/general/Spacer";
+import { Colors } from "@/constants/colors";
 import React from "react";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 const signUp = () => {
   return (
     <SafeAreaView style={styles.container}>
       <HeroicComponent isSignIn={false} />
-      <SafeAvoidingView isAvoiding={true} safeAreaStyle={styles.container}>
+      <SafeAvoidingView
+        isAvoiding={true}
+        edges={[]}
+        offset={400}
+        style={{ flex: 1 }}
+      >
         <Spacer size={50} />
-        <View style={styles.content}>
-          <SignUpForm />
-        </View>
+        <SignUpForm />
       </SafeAvoidingView>
     </SafeAreaView>
   );

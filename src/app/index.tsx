@@ -1,11 +1,11 @@
 import Bg from "@/assets/images/index-bg.svg";
 import Illustration from "@/assets/images/index-ill.svg";
-import SafeAvoidingView from "@/src/components/SafeAvoidingView";
-import Spacer from "@/src/components/Spacer";
-import ThemedText from "@/src/components/ThemedText";
+import SafeAvoidingView from "@/components/general/SafeAvoidingView";
+import Spacer from "@/components/general/Spacer";
+import ThemedText from "@/components/general/ThemedText";
 import { Link } from "expo-router";
 import { StyleSheet, View } from "react-native";
-import Button from "../components/Button";
+import Button from "../components/general/Button";
 import { Colors } from "../constants/colors";
 
 export default function Index() {

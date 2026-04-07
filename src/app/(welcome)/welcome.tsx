@@ -1,12 +1,14 @@
-import Button from "@/src/components/Button";
-import SafeAvoidingView from "@/src/components/SafeAvoidingView";
-import ThemedText from "@/src/components/ThemedText";
-import { Colors } from "@/src/constants/colors";
-import { Fonts } from "@/src/constants/fonts";
+import Button from "@/components/general/Button";
+import SafeAvoidingView from "@/components/general/SafeAvoidingView";
+import ThemedText from "@/components/general/ThemedText";
+import { Colors } from "@/constants/colors";
+import { Fonts } from "@/constants/fonts";
+import { useUser } from "@/context/UserContext";
 import React from "react";
 import { ImageBackground, StyleSheet, View } from "react-native";
 const welcome = () => {
-  const name = "Jethro";
+  const { user } = useUser();
+  const name = user?.username?.slice(0, 8) ?? "Jethro";
   return (
     <SafeAvoidingView safeAreaStyle={styles.container}>
       {/* <BgImage style={styles.bg} width={"100%"} /> */}
@@ -77,7 +79,7 @@ const styles = StyleSheet.create({
     width: "100%",
     height: "85%",
     paddingHorizontal: 20,
-    paddingTop: 75,
+    paddingTop: 105,
     justifyContent: "space-between",
     alignItems: "center",
   },
