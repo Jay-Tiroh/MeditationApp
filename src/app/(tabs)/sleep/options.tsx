@@ -12,7 +12,7 @@ import MusicList from "@/components/tabs/MusicList";
 import { Colors } from "@/constants/colors";
 import { SleepMusicData } from "@/constants/data";
 import { Fonts } from "@/constants/fonts";
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import React from "react";
 import { ScrollView, StyleSheet, View } from "react-native";
 export default function SleepOptions() {
@@ -20,6 +20,13 @@ export default function SleepOptions() {
 
   const item =
     SleepMusicData.find((item) => item.title === title) || SleepMusicData[0];
+
+  const navigate = useRouter();
+  const onPress = (title: string, subtitle: string) => {
+    navigate.push(
+      `/(tabs)/sleep/music?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(subtitle)}`,
+    );
+  };
 
   const Ill =
     item.src === "sleep1"
@@ -141,7 +148,10 @@ export default function SleepOptions() {
         </View>
         <Spacer size={20} />
         <View style={{ paddingHorizontal: 20 }}>
-          <Button type="faded" action={"/(tabs)/sleep/music"}>
+          <Button
+            type="faded"
+            action={() => onPress(item.title, "Sleep Music")}
+          >
             <ThemedText
               weight="medium"
               customStyles={{

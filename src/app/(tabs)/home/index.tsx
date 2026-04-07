@@ -38,9 +38,9 @@ const items = [
 
 const home = () => {
   const navigate = useRouter();
-  const onPress = (title: string) => {
+  const onPress = (title: string, subtitle: string) => {
     navigate.push(
-      `/(tabs)/music?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(title)}`,
+      `/(tabs)/music?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(subtitle)}`,
     );
   };
   return (
@@ -103,7 +103,7 @@ const home = () => {
         {items.map((item, index) => (
           <TouchableOpacity
             onPress={() => {
-              onPress(item.name);
+              onPress(item.name, item.desc);
             }}
             key={index}
             style={{ gap: 10 }}

@@ -1,9 +1,14 @@
 import ThemedText from "@/components/general/ThemedText";
 import { Colors } from "@/constants/colors";
+import { useLocalSearchParams } from "expo-router";
 import React from "react";
 import { ImageBackground, StyleSheet, View } from "react-native";
 
 const index = () => {
+  const { title, subtitle } = useLocalSearchParams<{
+    title: string;
+    subtitle: string;
+  }>();
   return (
     <>
       <ImageBackground
@@ -28,7 +33,7 @@ const index = () => {
               color: Colors.grey150,
             }}
           >
-            Night Island
+            {title ?? "Night Island"}
           </ThemedText>
           <ThemedText
             type="tiny"
@@ -37,7 +42,7 @@ const index = () => {
               color: "#98A1BD",
             }}
           >
-            SLEEP MUSIC
+            {subtitle ?? "SLEEP MUSIC"}
           </ThemedText>
         </View>
       </ImageBackground>

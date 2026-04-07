@@ -29,6 +29,10 @@ export default function RootLayout() {
 
   const Screens = [
     {
+      name: "(tabs)",
+      options: { headerShown: false },
+    },
+    {
       name: "index",
       options: {
         headerTransparent: true,
@@ -41,10 +45,6 @@ export default function RootLayout() {
     },
     {
       name: "(welcome)",
-      options: { headerShown: false },
-    },
-    {
-      name: "(tabs)",
       options: { headerShown: false },
     },
   ];

@@ -9,7 +9,7 @@ import CustomHeader from "@/components/navigation/CustomHeader";
 import { Colors } from "@/constants/colors";
 import { Fonts } from "@/constants/fonts";
 import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
-import { Stack } from "expo-router";
+import { Stack, useRouter } from "expo-router";
 import React, { useRef, useState } from "react";
 import {
   Dimensions,
@@ -55,6 +55,13 @@ const index = () => {
   const handleScroll = (e: any) => {
     const page = Math.round(e.nativeEvent.contentOffset.x / width);
     setActivePage(page);
+  };
+
+  const navigate = useRouter();
+  const onPress = (title: string, subtitle: string) => {
+    navigate.push(
+      `/(tabs)/music?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(subtitle)}`,
+    );
   };
   return (
     <>
@@ -277,7 +284,9 @@ const index = () => {
                             onPress={() => setSelectedId(item.id)}
                           >
                             <Button
-                              action={"/(tabs)/music"}
+                              action={() =>
+                                onPress(item.name, "Male Narration")
+                              }
                               customStyles={[
                                 isSelected
                                   ? {
@@ -351,7 +360,9 @@ const index = () => {
                             onPress={() => setSelectedId(item.id)}
                           >
                             <Button
-                              action={"/(tabs)/music"}
+                              action={() =>
+                                onPress(item.name, "Female Narration")
+                              }
                               customStyles={[
                                 isSelected
                                   ? {

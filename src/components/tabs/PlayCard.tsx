@@ -1,6 +1,7 @@
 import Button from "@/components/general/Button";
 import ThemedText from "@/components/general/ThemedText";
 import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
+import { useRouter } from "expo-router";
 import React from "react";
 import { StyleSheet, View } from "react-native";
 type PlayCardProps = {
@@ -29,6 +30,12 @@ const PlayCard = ({
   playBg,
   playColor,
 }: PlayCardProps) => {
+  const navigate = useRouter();
+  const onPress = (title: string, subtitle: string) => {
+    navigate.push(
+      `/(tabs)/music?title=${encodeURIComponent(title)}&subtitle=${encodeURIComponent(subtitle)}`,
+    );
+  };
   return (
     <View
       style={{
@@ -88,6 +95,7 @@ const PlayCard = ({
             justifyContent: "center",
             alignItems: "center",
           }}
+          action={() => onPress(title, subtitle)}
         >
           <FontAwesome5 name="play" size={12} color={playColor} />
         </Button>
